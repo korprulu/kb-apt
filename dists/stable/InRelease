@@ -4,30 +4,30 @@ Hash: SHA512
 Architectures: arm64
 Codename: stable
 Components: main
-Date: Sun, 20 Dec 2026 11:15:18 +0000
+Date: Tue, 22 Dec 2026 16:00:16 +0000
 Label: kb
 Origin: kb
 Suite: stable
 MD5Sum:
- b5b6dca37ed597e16afcd9a8e227f26c              128 Release
- 60c2803b1f2ff8b80e50cb9406f70d5e            21867 main/binary-arm64/Packages
- 119ddb2cb3198eafba8a394d9f822c3c             6117 main/binary-arm64/Packages.gz
+ c749cafb6c1db3084df8c43319b46cae              128 Release
+ 9eea912206715d64ad9be1fcf1a6b939            23419 main/binary-arm64/Packages
+ 34d2338e2a8129ca835cc5e6f67905b1             6615 main/binary-arm64/Packages.gz
 SHA1:
- a59ea099e0632e7281578fc56ccd3cd0730d0cac              128 Release
- 25717e8fba5ec3bd68c3da35794bab4d1be675fc            21867 main/binary-arm64/Packages
- c091186999d770eda76755cea83d03845d060140             6117 main/binary-arm64/Packages.gz
+ 435fde742558bffadab3bfc3f310405a597f4693              128 Release
+ e96c6d58bd64294acb4a8f77568707d0d70ca60d            23419 main/binary-arm64/Packages
+ d6fb42657fd7ad817a3139b83a5d53ba679b706c             6615 main/binary-arm64/Packages.gz
 SHA256:
- 6d1d727f777d3f4b761c14e8b4aa08d81eeca12d03cc5dd1e48dcdb6c80f82a6              128 Release
- a6b7bee9ae29cb04f1281386b2f8ed81a8188b1fdadad46d4ea27dc88c984384            21867 main/binary-arm64/Packages
- c6f41e09da887ecfe3d477c4b156e91e22787238db2ad77fa205a9a5cf9e416b             6117 main/binary-arm64/Packages.gz
+ 90b3ab5333bb5ee090292c20ed215f6c23430c2968ee27931fb72a0c7ee89872              128 Release
+ b9035e7fc5fdbda17d2044fce55a52355de0aad67c837c7a19fb2c770cb15d96            23419 main/binary-arm64/Packages
+ 6426bea6e0c6825d3d39ff624c21006f24ca13e64e944200e9150be2169629cf             6615 main/binary-arm64/Packages.gz
 SHA512:
- 03c5ffe91511c94ba8b40e77aab5770d59544b58a92fc2b241e9572021432c5ad063926b44a2f2875c52d010efc19dbecfb1472773f10ae7ccba4b32e19d003b              128 Release
- b3cdf1e39953335dd61caecf4c674c44702118a90dbb8e1cd86ce55650c69bc478f61a19ba7538eeb4d09217aaa77d1cab3820caf6e930e32e20ab5a64197358            21867 main/binary-arm64/Packages
- d44d6404f9cce20e201044f75c1f1fa14dcc57f8317b5f87c235361713acf858aaabf18ef69d499d724fadab1cbc26a2059e71ad9f755c8cc469ae5940ff012f             6117 main/binary-arm64/Packages.gz
+ bf4ac52e43a467ec4424438b6e52832e767780fa85cd6bfe477e2eb3402ac8a769e6eecc8160bb095170bfb64e3fea0977bfdf9bd0a4ae33f5577d334f6e3425              128 Release
+ 8226f5bb4efdddb801b0d19e608052aa7c18d7737dbfb355684051f1f366caaf7c724836ca046c8d0651cb7c199c44837a7252cbe0a4f0af5105a3d64f4fe641            23419 main/binary-arm64/Packages
+ 994762b4efb1e5bd8311e897886daeb2f69743feb3b1feec4044289ca5113730651391741df378dc3b55ad9368037d29cfb0a1250978042ef733d282d74e1f61             6615 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQT0V9aYBHxFaj+mZRVkEpp7EC5w2wUCaye4xgAKCRBkEpp7EC5w
-2+t1AP9Wt2Ujd7I8ayisAF+yz/siVKvA+2NAnpwZALfE8vFGVgEAwOOX1e3UefqX
-ltvvjFybtQV7YxMPLQJmdbFm+VYoYAI=
-=Ruwv
+iHUEARYKAB0WIQT0V9aYBHxFaj+mZRVkEpp7EC5w2wUCayqekAAKCRBkEpp7EC5w
+2+c1AP0eB7YaIo6n0WlSWVYXtPm9bGNzo91QJZJDVy6cgwLiIgD/V8KBeQ8waSRK
+Qp3fejL3PeHS1mVGFP1mFizE0RmSQwc=
+=v75M
 -----END PGP SIGNATURE-----

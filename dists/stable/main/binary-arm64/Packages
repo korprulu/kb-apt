@@ -1,22 +1,21 @@
-Package: kb-industry-db
-Architecture: all
-Version: 0.5.0
+Package: kb-db-migrate
+Architecture: arm64
+Version: 0.7.0
 Priority: optional
 Section: misc
 Maintainer: Kevin Chiu <korprulu9@gmail.com>
-Installed-Size: 7
-Depends: postgresql (>= 16), openssl
-Filename: pool/main/kb-industry-db_0.5.0_all.deb
-Size: 4616
-MD5sum: 32caeeba78118a7730a1a0eb6dcf514d
-SHA1: 8c91028dddae2d44e2bc05c44a576c3e6627e79a
-SHA256: 38dc7a2be058b042b679607a2cb6d15a15d790f329dccc2db76397ae9774b290
-SHA512: e9f1d0a29277f27c4521233a7ad0282408efe2829a3729fdf9e3448f86806e203f7a7b9242304766c5144eb3f17ac11643740769f8a135a63cbb27a0d03b6e4a
+Installed-Size: 3749
+Depends: kb-industry-db, systemd
+Filename: pool/main/kb-db-migrate_0.7.0_arm64.deb
+Size: 1984054
+MD5sum: f8bdc3737a9e3e278d97ae38ec22e5be
+SHA1: 6afa7f4a16787c59c7d10e6fb383ea121701323b
+SHA256: b7b95cbcabd97dde6c2282a8ee5e8d76333cf6d79e1105c2f8e1089188c65b02
+SHA512: 04eaa44905eda7beb86705cc4712f4316c32a4b88639d91e732d467e076fdeac6611dff559fac6a263769a0b1dcc8f93c35e7a35240fab063f4c8c37f88efe60
 Homepage: https://github.com/korprulu/kb
-Description: industry-db on the local PostgreSQL cluster
- The /etc/kb/kb.env settings every kb-* service reads, and kb-db-setup,
- which creates the owner role, the database, pg_trgm and the SELECT-only
- industry_db_ro role from it.
+Description: industry-db schema migrations (db-migrate up)
+ A oneshot unit that applies the schema as the owner. kb-reader and
+ kb-writer require it, so it runs before each of them starts.
 
 Package: kb-industry-db
 Architecture: all
@@ -98,24 +97,25 @@ Description: industry-db on the local PostgreSQL cluster
  which creates the owner role, the database, pg_trgm and the SELECT-only
  industry_db_ro role from it.
 
-Package: kb-reader
-Architecture: arm64
-Version: 0.5.0
+Package: kb-industry-db
+Architecture: all
+Version: 0.7.0
 Priority: optional
 Section: misc
 Maintainer: Kevin Chiu <korprulu9@gmail.com>
-Installed-Size: 4320
-Depends: kb-industry-db, systemd
-Filename: pool/main/kb-reader_0.5.0_arm64.deb
-Size: 2322844
-MD5sum: 186fbf68d82fd9008d91a378daabdbf8
-SHA1: 45437aa71b5f45cacb007978e8f85b77e6b626b8
-SHA256: c48dc4471fd998a9ec9d6b9d294cec59658333792dc63cea09f966a95f5f67af
-SHA512: 389a4fbe7c032c8e4b8e24facd995d6d010a3f6ffc17733d636c130f65e3efc87e75c2e377e92769f3aac53979e27846c7806fd592c5163af4fc9ab0f070c8a9
+Installed-Size: 7
+Depends: postgresql (>= 16), openssl
+Filename: pool/main/kb-industry-db_0.7.0_all.deb
+Size: 4620
+MD5sum: c5160cabdafd5157f445ac7a5f2a745c
+SHA1: 23b4b932338badfa9599688af5e54fd58a1a2e0b
+SHA256: 129d5cd565930fda7f685619f6ed57ec7d96d492702115d19853cfd0aed5f7f1
+SHA512: 2d503412549e3fa42bba814743eff5237d0b06bb8be34bde3592cc7315fcbc65b95bdf7d24232ad1dee767f2e5ebcc05684afbb7836740416ea6b167a445c000
 Homepage: https://github.com/korprulu/kb
-Description: industry-db read server (query-graph serve)
- REST at /api/v1 and MCP at /mcp on 127.0.0.1:8080, logging in as the
- SELECT-only industry_db_ro role.
+Description: industry-db on the local PostgreSQL cluster
+ The /etc/kb/kb.env settings every kb-* service reads, and kb-db-setup,
+ which creates the owner role, the database, pg_trgm and the SELECT-only
+ industry_db_ro role from it.
 
 Package: kb-reader
 Architecture: arm64
@@ -193,23 +193,24 @@ Description: industry-db read server (query-graph serve)
  REST at /api/v1 and MCP at /mcp on 127.0.0.1:8080, logging in as the
  SELECT-only industry_db_ro role.
 
-Package: kb-tunnel
-Architecture: all
-Version: 0.5.0
+Package: kb-reader
+Architecture: arm64
+Version: 0.7.0
 Priority: optional
 Section: misc
 Maintainer: Kevin Chiu <korprulu9@gmail.com>
-Installed-Size: 1
-Depends: kb-industry-db, systemd, cloudflared
-Filename: pool/main/kb-tunnel_0.5.0_all.deb
-Size: 2130
-MD5sum: c1f6b9dcc26e10414805afb027a78a69
-SHA1: 80f38dbdb80f09f4f900ec4c6db3f3fb3685fc7e
-SHA256: 3bf99e79bcd5fa2cb380feed178b7a15f86794678a66ce3d2c2d1753514347d6
-SHA512: b1bd5326b1872c13cb305b4128fe6dbde113107f00bcd34f7e4d548b8d8c417c5b430bc76ec46b576db7726e6eb29c2159a5c680090e687fc90bac0a2ab09a53
+Installed-Size: 4343
+Depends: kb-industry-db, systemd
+Filename: pool/main/kb-reader_0.7.0_arm64.deb
+Size: 2332636
+MD5sum: 6650548d03b5476d57ae6c615faeec95
+SHA1: 1433e5fee82c182f78edde6748f628124914745a
+SHA256: 35bc6df208bbfea8ced9d03d6c1a78bb71a65d41915852554ba1090f2bc6caa8
+SHA512: 858c7d13d7982d464bc98cff5976169e7ab3a328d0169313cf3d9e875291ef2be8e2685fb29a5416e60504e8608ec8f1ef76dcf188f36d4bd221bd78467d6f51
 Homepage: https://github.com/korprulu/kb
-Description: Cloudflare tunnel for the kb reader and writer
- Runs cloudflared with the tunnel token from /etc/kb/kb.env.
+Description: industry-db read server (query-graph serve)
+ REST at /api/v1 and MCP at /mcp on 127.0.0.1:8080, logging in as the
+ SELECT-only industry_db_ro role.
 
 Package: kb-tunnel
 Architecture: all
@@ -283,25 +284,23 @@ Homepage: https://github.com/korprulu/kb
 Description: Cloudflare tunnel for the kb reader and writer
  Runs cloudflared with the tunnel token from /etc/kb/kb.env.
 
-Package: kb-vault-web
-Architecture: arm64
-Version: 0.5.0
+Package: kb-tunnel
+Architecture: all
+Version: 0.7.0
 Priority: optional
 Section: misc
 Maintainer: Kevin Chiu <korprulu9@gmail.com>
-Installed-Size: 7730
-Depends: kb-industry-db, systemd
-Filename: pool/main/kb-vault-web_0.5.0_arm64.deb
-Size: 2773846
-MD5sum: 94f10e831e3fa27a09a2369f09687519
-SHA1: 1708dfc723351e5a7871d6fe9821bf7d446319f7
-SHA256: b752e10a5d83c47e129dbe01211451330491a7361651c886e3b22b12a5c40674
-SHA512: 7670248994f61aada0dedb3882dd4fb61c4abe0af83175035dba44710c7bd7cd02b4cc51dec04ea56939549f9232e0fc6a5eea2dc38be326e495bea40f39bbc5
+Installed-Size: 1
+Depends: kb-industry-db, systemd, cloudflared
+Filename: pool/main/kb-tunnel_0.7.0_all.deb
+Size: 2132
+MD5sum: f543cf155a1b0a59d8781ec999dcd9c2
+SHA1: e0f4e03fd47c4ca5653521367fbf585e60d67c7e
+SHA256: 8f89d403d92748f5a64b94e8d75c4d0a5fd7d8e5dea8fc9fcffa67f27a963a7c
+SHA512: d7d8f7bb039c6b1a6e09e69f81bbce779f3d813cc6ab2b40fa3e98e185ea2fc3459239bce7786d7bf23c3ad6b269d6796c5ce15af69aa3822f398ef797580c1b
 Homepage: https://github.com/korprulu/kb
-Description: read-only vault browser (vault-web serve)
- A web page for reading the vault's notes, with Obsidian-style wikilinks,
- and its REST API on 127.0.0.1:8082. Reads the vault root set in
- /etc/kb/kb.env, never writes it, and needs no database.
+Description: Cloudflare tunnel for the kb reader and writer
+ Runs cloudflared with the tunnel token from /etc/kb/kb.env.
 
 Package: kb-vault-web
 Architecture: arm64
@@ -383,6 +382,26 @@ Description: read-only vault browser (vault-web serve)
  and its REST API on 127.0.0.1:8082. Reads the vault root set in
  /etc/kb/kb.env, never writes it, and needs no database.
 
+Package: kb-vault-web
+Architecture: arm64
+Version: 0.7.0
+Priority: optional
+Section: misc
+Maintainer: Kevin Chiu <korprulu9@gmail.com>
+Installed-Size: 9449
+Depends: kb-industry-db, systemd
+Filename: pool/main/kb-vault-web_0.7.0_arm64.deb
+Size: 3780796
+MD5sum: ebd7f035e683f05614cd0ae66a5e75f2
+SHA1: d7d9063dc39aee8d0206872c8c4c114b3ac7c445
+SHA256: 4610213f7bc91dd5024b91edc21313c6624044a6c70b9364bec10869adbe2225
+SHA512: 68df829cd6d1d763ba80df15af30d50d078b27f8163af32b6f055f3f3befabafcb8a13e98b9b00499b864abb1d00a9c5e2b5ea27a0f506aca70e008512afd763
+Homepage: https://github.com/korprulu/kb
+Description: read-only vault browser (vault-web serve)
+ A web page for reading the vault's notes, with Obsidian-style wikilinks,
+ and its REST API on 127.0.0.1:8082. Reads the vault root set in
+ /etc/kb/kb.env, never writes it, and needs no database.
+
 Package: kb-webhook
 Architecture: all
 Version: 0.6.1
@@ -440,25 +459,24 @@ Description: Deploy webhook for the kb packages
  Queues an upgrade of the kb-* packages from the release workflow;
  kb-deploy.service installs it and rolls back when it is unhealthy.
 
-Package: kb-writer
-Architecture: arm64
-Version: 0.5.0
+Package: kb-webhook
+Architecture: all
+Version: 0.7.0
 Priority: optional
 Section: misc
 Maintainer: Kevin Chiu <korprulu9@gmail.com>
-Installed-Size: 6637
-Depends: kb-industry-db, systemd
-Recommends: pipx
-Filename: pool/main/kb-writer_0.5.0_arm64.deb
-Size: 3493396
-MD5sum: 4bcde87c6cf9fdde8882b55c2dbf40b6
-SHA1: 613ab1bfa533c0a2a873dd47ba8923d8b5496c52
-SHA256: ec6023c00cf75be124d89fc618f09f0965ac5a8b9e208fd9dd1a490fba7e8827
-SHA512: 2f21f908d82e1e47d95e957ba4621580694ca923f7bf264a77e706ac38ac88c89249062d4e06141881d3865a56379b3fef4f98b2190c9b25ba3b8b4cb21ebe10
+Installed-Size: 8
+Depends: systemd, webhook, curl, openssl
+Filename: pool/main/kb-webhook_0.7.0_all.deb
+Size: 5564
+MD5sum: af88e1eec152bcc045c316987169cdff
+SHA1: 2abb5110d16b529418a7eef470c1eb779eb55091
+SHA256: b78decf27170527397c9edfdd15365028fbdf1b5a57870dff816a9dda23bafef
+SHA512: 9922acc56af3a946e6c5c9d2c152ef0416b2be2f30d220c4ca11b8ee89d0dde389cd2c4f5488025a1645dfabb88baa6fcf364a2e1ae96237eef646d66b868b68
 Homepage: https://github.com/korprulu/kb
-Description: industry-db write server (research-links serve)
- REST at /api/v1 and MCP at /mcp on 127.0.0.1:8081, logging in as the
- owner and owning the vault root set in /etc/kb/kb.env.
+Description: Deploy webhook for the kb packages
+ Queues an upgrade of the kb-* packages from the release workflow;
+ kb-deploy.service installs it and rolls back when it is unhealthy.
 
 Package: kb-writer
 Architecture: arm64
@@ -535,6 +553,26 @@ MD5sum: dab0297e1a2f2110c80023eedb60a80e
 SHA1: b7b0828d41236dba0dc3eb084b8121c3e04a775d
 SHA256: 4fa413b6a340c23a17d202fd66b282b67b42b84f68a98e465d48f819078e0336
 SHA512: fb6fcab4b8d0768f6788261a9c4a0bd1a0899dbe20e2cb9a18a2e044b01f30247dde06a5b20b6fe54ce338ef0622cb1ca75142bf6fbcc1caebda0f867e34ea0e
+Homepage: https://github.com/korprulu/kb
+Description: industry-db write server (research-links serve)
+ REST at /api/v1 and MCP at /mcp on 127.0.0.1:8081, logging in as the
+ owner and owning the vault root set in /etc/kb/kb.env.
+
+Package: kb-writer
+Architecture: arm64
+Version: 0.7.0
+Priority: optional
+Section: misc
+Maintainer: Kevin Chiu <korprulu9@gmail.com>
+Installed-Size: 6823
+Depends: kb-industry-db, systemd
+Recommends: pipx
+Filename: pool/main/kb-writer_0.7.0_arm64.deb
+Size: 3551122
+MD5sum: 6ef20bff6eb0a87586bac7379559e0f7
+SHA1: 233e818a17bbd1051375011581558ece893b40a5
+SHA256: 364f9d9687a76ece0284f336a278deb2988557b78f41473f4b34c43799a82ae2
+SHA512: fd1543835632f99e8df0a36d6708a44f463acc693a3e85b0fad0aa27ffa3c465bb9ea7fce6ecdba381cc0aa333e19d3c09577e4510d28740a8c25a0989d39c11
 Homepage: https://github.com/korprulu/kb
 Description: industry-db write server (research-links serve)
  REST at /api/v1 and MCP at /mcp on 127.0.0.1:8081, logging in as the
